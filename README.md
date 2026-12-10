@@ -23,7 +23,7 @@ HeckerVim requires the following:
 - [luarocks](https://luarocks.org/)
 - [tree-sitter CLI](https://github.com/tree-sitter/tree-sitter) and a C compiler - used to build the treesitter parsers.
 - Language servers (install them yourself, there is no mason): `lua-language-server`, `gopls`, `bash-language-server`, `pyright`, `clangd`, `terraform-ls`. Rust is handled by `rust-analyzer` through rustaceanvim.
-- Formatters (used on save through none-ls): `stylua`, `gofmt`, `black`, `prettier`, `yamlfmt`, `shfmt`, `terraform`.
+- Formatters (used on save through conform.nvim): `stylua`, `gofmt`, `black`, `prettier`, `yamlfmt`, `shfmt`, `terraform`.
 - Optional: [lazygit](https://github.com/jesseduffield/lazygit) and the [GitHub CLI](https://cli.github.com/) (`gh`) for the matching Snacks pickers.
 
 Once all the above are in place, run the following:
@@ -44,7 +44,7 @@ The following list contains the main plugins found in HeckerVim.
 For a complete overview browse the [plugins](https://github.com/mariusmagureanu/hecker-vim/tree/master/nvim/lua/hecker/plugins) folder in this repository.
 
 - [nvim-treesitter](https://github.com/nvim-treesitter/nvim-treesitter) — Syntax highlighting, incremental parsing, and code-aware features.
-- [none-ls.nvim](https://github.com/nvimtools/none-ls.nvim) — Linting, formatting, and code actions using external tools.
+* [conform.nvim](https://github.com/stevearc/conform.nvim) — Format on save with external formatters, falling back to the LSP.
 - [blink.cmp](https://github.com/saghen/blink.cmp) — Code autocomplete with snippets and LSP integration.
 - [snacks.nvim](https://github.com/folke/snacks.nvim) — File picker, explorer, git, terminal, and other QoL utilities.
 - [which-key.nvim](https://github.com/folke/which-key.nvim) — Displays available keybindings in a popup.

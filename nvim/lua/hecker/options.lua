@@ -58,18 +58,10 @@ vim.api.nvim_create_autocmd("FileType", {
   end,
 })
 
--- Format on save. When none-ls provides a formatter, use only that one so it
--- does not run on top of the language server's own formatter.
-vim.api.nvim_create_autocmd("BufWritePre", {
-  callback = function(args)
-    local null_ls = vim.lsp.get_clients({ bufnr = args.buf, name = "null-ls", method = "textDocument/formatting" })
-    vim.lsp.buf.format({
-      bufnr = args.buf,
-      async = false,
-      filter = #null_ls > 0 and function(client)
-        return client.name == "null-ls"
-      end or nil,
-    })
+vim.api.nvim_create_autocmd("TextYankPost", {
+  callback = function()
+    -- on_yank was renamed to hl_op in Neovim 0.13 and is deprecated there
+    (vim.hl.hl_op or vim.hl.on_yank)({ timeout = 200 })
   end,
 })
 
