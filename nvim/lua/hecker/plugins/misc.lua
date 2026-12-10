@@ -41,6 +41,7 @@ return {
     "lewis6991/gitsigns.nvim",
     lazy = false,
     opts = {
+      current_line_blame = true,
       on_attach = function(bufnr)
         local gs = require("gitsigns")
         local function map(lhs, rhs, desc)
