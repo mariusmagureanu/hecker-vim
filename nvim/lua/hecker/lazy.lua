@@ -12,7 +12,7 @@ if not (vim.uv or vim.loop).fs_stat(LAZY_PATH) then
   if vim.v.shell_error ~= 0 then
     vim.api.nvim_echo({
       { "Failed to clone lazy.nvim:\n", "ErrorMsg" },
-      { out,                            "WarningMsg" },
+      { out, "WarningMsg" },
       { "\nPress any key to exit ..." },
     }, true, {})
     vim.fn.getchar()
@@ -28,4 +28,6 @@ require("lazy").setup({
   checker = { enabled = true },
 })
 
-vim.cmd.colorscheme(THEME)
+if not pcall(vim.cmd.colorscheme, THEME) then
+  vim.notify("Colorscheme " .. THEME .. " not available yet, using default", vim.log.levels.WARN)
+end

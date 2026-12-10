@@ -1,11 +1,10 @@
 return {
 
-  { "Shatur/neovim-ayu",              lazy = false },
   { "HiPhish/rainbow-delimiters.nvim" },
 
   { --* Makes hover window prettier *--
     "Fildo7525/pretty_hover",
-    opts = true,
+    opts = {},
     keys = {
       {
         "K",
@@ -19,7 +18,7 @@ return {
 
   { --* Beautiful markdown previewer *--
     "OXY2DEV/markview.nvim",
-    ft = "markdown",
+    lazy = false, -- markview lazy-loads itself
     opts = { -- Do not render text on the line you are on
       preview = {
         hybrid_modes = { "n" },
@@ -41,9 +40,27 @@ return {
   {
     "lewis6991/gitsigns.nvim",
     lazy = false,
-    config = function()
-      require("gitsigns").setup()
-    end,
+    opts = {
+      on_attach = function(bufnr)
+        local gs = require("gitsigns")
+        local function map(lhs, rhs, desc)
+          vim.keymap.set("n", lhs, rhs, { buffer = bufnr, desc = desc })
+        end
+        map("]h", function()
+          gs.nav_hunk("next")
+        end, "Next hunk")
+        map("[h", function()
+          gs.nav_hunk("prev")
+        end, "Previous hunk")
+        map("<leader>hs", gs.stage_hunk, "Stage/unstage hunk")
+        map("<leader>hr", gs.reset_hunk, "Reset hunk")
+        map("<leader>hp", gs.preview_hunk, "Preview hunk")
+        map("<leader>hb", function()
+          gs.blame_line({ full = true })
+        end, "Blame line")
+        map("<leader>hB", gs.toggle_current_line_blame, "Toggle inline blame")
+      end,
+    },
   },
   {
     "windwp/nvim-autopairs",

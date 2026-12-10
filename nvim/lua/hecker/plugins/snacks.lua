@@ -239,13 +239,6 @@ return {
       desc = "Autocmds",
     },
     {
-      "<leader>sb",
-      function()
-        Snacks.picker.lines()
-      end,
-      desc = "Buffer Lines",
-    },
-    {
       "<leader>sc",
       function()
         Snacks.picker.command_history()
@@ -459,13 +452,6 @@ return {
       desc = "Select Scratch Buffer",
     },
     {
-      "<leader>n",
-      function()
-        Snacks.notifier.show_history()
-      end,
-      desc = "Notification History",
-    },
-    {
       "<leader>bd",
       function()
         Snacks.bufdelete()
@@ -507,6 +493,13 @@ return {
         Snacks.terminal()
       end,
       desc = "Toggle Terminal",
+    },
+    {
+      "<c-_>",
+      function()
+        Snacks.terminal()
+      end,
+      desc = "which_key_ignore",
     },
   },
 }

@@ -21,6 +21,10 @@ HeckerVim requires the following:
 * Lua 5.1 (preferably, otherwise latest is fine too)
 * [ctags](https://github.com/universal-ctags/ctags) - most likely available through any package manager.
 * [luarocks](https://luarocks.org/)
+* [tree-sitter CLI](https://github.com/tree-sitter/tree-sitter) and a C compiler - used to build the treesitter parsers.
+* Language servers (install them yourself, there is no mason): `lua-language-server`, `gopls`, `bash-language-server`, `pyright`, `clangd`, `terraform-ls`. Rust is handled by `rust-analyzer` through rustaceanvim.
+* Formatters (used on save through none-ls): `stylua`, `gofmt`, `black`, `prettier`, `yamlfmt`, `shfmt`, `terraform`.
+* Optional: [lazygit](https://github.com/jesseduffield/lazygit) and the [GitHub CLI](https://cli.github.com/) (`gh`) for the matching Snacks pickers.
 
 Once all the above are in place, run the following:
 

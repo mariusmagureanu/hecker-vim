@@ -129,6 +129,19 @@ All mappings are designed to be mnemonic, composable, and discoverable.
 
 ---
 
+### Git hunks (gitsigns)
+
+| Key          | Action               |
+| ------------ | -------------------- |
+| `]h` / `[h`  | Next / previous hunk |
+| `<leader>hs` | Stage/unstage hunk   |
+| `<leader>hr` | Reset hunk           |
+| `<leader>hp` | Preview hunk         |
+| `<leader>hb` | Blame line           |
+| `<leader>hB` | Toggle inline blame  |
+
+---
+
 ### Notes
 
 - All pickers are powered by **Snacks**
