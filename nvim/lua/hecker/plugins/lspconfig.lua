@@ -83,7 +83,13 @@ return {
       vim.lsp.config("*", { capabilities = capabilities })
       -- terraform-ls logs its debug output to stderr, which Neovim writes to lsp.log
       -- as ERROR lines. Send its log to /dev/null instead.
-      vim.lsp.config("terraformls", { cmd = { "terraform-ls", "serve", "-log-file", "/dev/null" } })
+      vim.lsp.config("terraformls", {
+        cmd = { "terraform-ls", "serve", "-log-file", "/dev/null" },
+        init_options = {
+          -- Fill in the required fields when completing a block
+          experimentalFeatures = { prefillRequiredFields = true },
+        },
+      })
 
       vim.lsp.enable({ "lua_ls", "terraformls", "gopls", "bashls", "pyright", "clangd" })
     end,
