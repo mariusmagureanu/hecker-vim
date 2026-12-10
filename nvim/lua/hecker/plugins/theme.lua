@@ -4,6 +4,7 @@
 return {
   {
     "wtfox/luna.nvim",
+    main = "luna",
     lazy = true,
     opts = {},
   },
@@ -12,6 +13,7 @@ return {
   {
     "everviolet/nvim",
     name = "evergarden",
+    main = "evergarden",
     lazy = true,
     opts = {
       theme = {
@@ -33,6 +35,7 @@ return {
   },
   {
     "thesimonho/kanagawa-paper.nvim",
+    main = "kanagawa-paper", -- the repo also ships a lualine module, so lazy.nvim cannot guess
     lazy = false,
     priority = 1000,
     opts = {},
