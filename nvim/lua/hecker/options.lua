@@ -76,3 +76,12 @@ vim.api.nvim_create_autocmd("BufWritePre", {
 vim.keymap.set("n", "<leader>ca", function()
   vim.lsp.buf.code_action()
 end, { desc = "Code action" })
+
+-- Neovim detects an empty *.tf file as "tf" (a different language) until it has
+-- terraform content, so the terraform LSP would not attach to new files.
+vim.filetype.add({
+  extension = {
+    tf = "terraform",
+    tfvars = "terraform-vars",
+  },
+})
