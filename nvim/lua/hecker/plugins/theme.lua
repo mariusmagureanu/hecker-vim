@@ -1,16 +1,18 @@
+-- Only the active theme (see lazy.lua) loads at startup. The others are
+-- `lazy = true`: they load on `:colorscheme <name>` and still show up in the
+-- colorscheme picker.
 return {
   {
     "wtfox/luna.nvim",
-    lazy = false,
-    priority = 1000,
+    lazy = true,
     opts = {},
   },
-  { "Shatur/neovim-ayu", lazy = false },
-  { "bluz71/vim-moonfly-colors", name = "moonfly", lazy = false, priority = 1000 },
+  { "Shatur/neovim-ayu", lazy = true },
+  { "bluz71/vim-moonfly-colors", name = "moonfly", lazy = true },
   {
     "everviolet/nvim",
     name = "evergarden",
-    priority = 1000, -- Colorscheme plugin is loaded first before any other plugins
+    lazy = true,
     opts = {
       theme = {
         variant = "fall", -- 'winter'|'fall'|'spring'|'summer'
@@ -38,8 +40,7 @@ return {
 
   {
     "vague-theme/vague.nvim",
-    lazy = false,
-    priority = 1000,
+    lazy = true,
     opts = {},
   },
 }
