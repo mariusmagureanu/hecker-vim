@@ -147,4 +147,3 @@ All mappings are designed to be mnemonic, composable, and discoverable.
 - All pickers are powered by **Snacks**
 - Most mappings are lazy-loaded
 - Visual mode support is enabled where applicable
-- Keymaps are intentionally Telescope-compatible for muscle memory

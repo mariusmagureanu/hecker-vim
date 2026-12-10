@@ -81,6 +81,10 @@ return {
       local capabilities = require("blink.cmp").get_lsp_capabilities()
 
       vim.lsp.config("*", { capabilities = capabilities })
+      -- terraform-ls logs its debug output to stderr, which Neovim writes to lsp.log
+      -- as ERROR lines. Send its log to /dev/null instead.
+      vim.lsp.config("terraformls", { cmd = { "terraform-ls", "serve", "-log-file", "/dev/null" } })
+
       vim.lsp.enable({ "lua_ls", "terraformls", "gopls", "bashls", "pyright", "clangd" })
     end,
   },
